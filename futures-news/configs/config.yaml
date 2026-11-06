@@ -1,0 +1,50 @@
+# Общая конфигурация сбора данных (CP2)
+
+period:
+  start: "2023-01-01"
+  end: null 
+
+instruments:
+  BR:  
+    name: "Brent"
+    months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  NG:
+    name: "Natural Gas"
+    months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  GD:
+    name: "Gold"
+    months: [3, 6, 9, 12]
+
+prices:
+  hourly_interval: 60 
+  lookback_days: 200 
+  roll:
+    method: "volume"
+    force_days_before_expiry: 3
+    confirm_days: 2
+  bars:
+    rule: "4h"
+    offset: "1h" 
+    timezone: "Europe/Moscow"
+
+benchmarks:
+  yahoo: {BR: "BZ=F", NG: "NG=F", GD: "GC=F"}
+  cbr_currency_codes: {USD: "R01235", CNY: "R01375"}
+
+telegram:
+  session_name: "futures_news"
+  channels:
+    - markettwits
+    - oilfly
+  since: "2025-01-01"
+
+pulse:
+  endpoint: null
+  tickers: auto
+  page_limit: 30
+  sleep_sec: 1.0
+  verify_ssl: false
+
+paths:
+  raw: "src/data/data/raw"
+  processed: "src/data/data/processed"

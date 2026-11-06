@@ -1,0 +1,17 @@
+pandas>=2.2
+numpy
+pyarrow
+requests
+pyyaml
+python-dotenv
+scipy
+statsmodels
+matplotlib
+seaborn
+jupyter
+telethon
+yfinance
+truststore
+yaml
+bs4
+urllib3
