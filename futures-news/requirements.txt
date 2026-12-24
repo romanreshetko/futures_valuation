@@ -9,6 +9,7 @@ statsmodels
 matplotlib
 seaborn
 jupyter
+scikit-learn>=1.7.2
 telethon
 yfinance
 truststore

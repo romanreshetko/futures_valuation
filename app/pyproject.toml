@@ -1,0 +1,38 @@
+[project]
+name = "futures-api"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.32,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "SQLAlchemy>=2.0,<2.1",
+  "alembic>=1.14,<2",
+  "psycopg[binary]>=3.2,<4",
+  "PyJWT>=2.10,<3",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.28", "pytest>=8", "ruff", "mypy"]
+
+[tool.setuptools]
+packages = ["api"]
+
+[tool.setuptools.package-data]
+api = ["models.json"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "UP"]
+
+[tool.mypy]
+strict = true
+exclude = ["^\\.venv/"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
